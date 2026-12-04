@@ -21,7 +21,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 96px;
 }
 
 body {
@@ -107,6 +107,7 @@ video:focus-visible {
 
 .section {
   padding-block: 120px;
+  scroll-margin-top: 96px;
 }
 
 .section-white {
@@ -670,15 +671,27 @@ html:not(.js) .hero-video-wrap {
   border-bottom: 1px solid var(--line);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
   gap: 24px;
 }
 
 .fact-value {
   font-family: var(--font-heading);
-  font-size: 3rem;
   font-weight: 600;
-  line-height: 1.08;
   color: var(--accent);
+}
+
+.fact-num {
+  display: block;
+  font-size: 3rem;
+  line-height: 1.05;
+}
+
+.fact-unit {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.25rem;
+  line-height: 1.25;
 }
 
 .fact-label {
@@ -888,7 +901,8 @@ html:not(.js) .hero-video-wrap {
 /* Mobile */
 @media (max-width: 639px) {
   .section {
-    padding-block: 72px;
+    padding-top: 88px;
+    padding-bottom: 72px;
   }
 
   .utility-right {
