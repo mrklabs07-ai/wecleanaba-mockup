@@ -130,21 +130,21 @@
           <article class="plain-col">
             <h3>Inconsistent Standards Across Your Entire Portfolio</h3>
             <p>
-              One center opens calm and ready. Another opens distracted and off-balance. Same organization. Same expectations. Completely different environments. You can’t scale ABA services when every center feels different. Staff confidence erodes, leadership loses control, and small misses quietly compound.
+              You can’t scale ABA services when every center feels different. Staff confidence erodes, leadership loses control, and small misses quietly compound.
             </p>
           </article>
 
           <article class="plain-col">
             <h3>Parent Perception Putting Your Reputation at Risk</h3>
             <p>
-              Parents don’t just see your clinic. They judge it. Smudges on doors. Old smells in corners. Dust on shelves. Your environment becomes your reputation. And in ABA, reputation is everything.
+              Parents don’t just see your clinic. Your environment becomes your reputation.
             </p>
           </article>
 
           <article class="plain-col">
             <h3>Staff Burnout Starts with Chaos</h3>
             <p>
-              You can feel it in the staff areas; shorter tempers, constant distractions. Teams aren’t burning out from the kids; they’re burning out from disorder. When the environment is unstable, everyone working in it feels it.
+              Teams aren’t burning out from the kids; they’re burning out from disorder. When the environment is unstable, everyone working in it feels it.
             </p>
           </article>
         </div>
@@ -474,10 +474,26 @@
       var playBtn = document.querySelector('.video-play-btn');
       var heroVideo = document.getElementById('hero-video');
       if (playBtn && heroVideo) {
-        playBtn.addEventListener('click', function () {
+        var startVideo = function () {
           playBtn.hidden = true;
           heroVideo.controls = true;
-          heroVideo.play();
+          var playPromise = heroVideo.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function () {
+              heroVideo.controls = true;
+            });
+          }
+        };
+
+        playBtn.addEventListener('click', startVideo);
+        heroVideo.addEventListener('click', function () {
+          if (!heroVideo.controls) {
+            startVideo();
+          }
+        });
+        heroVideo.addEventListener('play', function () {
+          playBtn.hidden = true;
+          heroVideo.controls = true;
         });
       }
 
